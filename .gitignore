@@ -1,3 +1,4 @@
 tmp
 .env
 *.csv
+rust/target/

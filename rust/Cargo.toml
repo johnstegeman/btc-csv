@@ -1,0 +1,15 @@
+[package]
+name = "btc-csv-fast"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "btc-csv-fast"
+path = "src/main.rs"
+
+[dependencies]
+bitcoin  = "0.31"
+clap     = { version = "4", features = ["derive"] }
+csv      = "1"
+anyhow   = "1"
+indicatif = "0.17"
