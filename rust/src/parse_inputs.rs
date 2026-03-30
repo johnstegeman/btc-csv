@@ -22,9 +22,9 @@ pub fn run(blocks_dir: &Path, end_height: u32, output_dir: &Path) -> Result<()> 
     let mut w_spends = make_writer(output_dir, "spends_rel.csv")?;
 
     // Neo4j admin import headers
-    w_inputs.write_record(&["inputId:ID", "is_coinbase:boolean"])?;
-    w_has_in.write_record(&[":START_ID", ":END_ID"])?;
-    w_spends.write_record(&[":START_ID", ":END_ID"])?;
+    w_inputs.write_record(&["inputId:ID(Input)", "is_coinbase:boolean"])?;
+    w_has_in.write_record(&[":START_ID(Transaction)", ":END_ID(Input)"])?;
+    w_spends.write_record(&[":START_ID(Input)", ":END_ID(Output)"])?;
 
     let files = blk_file::list_blk_files(blocks_dir)?;
     let pb = ProgressBar::new(files.len() as u64);

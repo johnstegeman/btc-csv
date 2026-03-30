@@ -26,9 +26,9 @@ pub fn run(receives_csv: &Path, output_dir: &Path) -> Result<()> {
     let mut w_locked  = make_writer(output_dir, "locked_to_rel.csv")?;
 
     // Neo4j admin import headers
-    w_outputs.write_record(&["outputId:ID", "amount:long"])?;
-    w_has_out.write_record(&[":START_ID", ":END_ID"])?;
-    w_locked.write_record(&[":START_ID", ":END_ID"])?;
+    w_outputs.write_record(&["outputId:ID(Output)", "amount:long"])?;
+    w_has_out.write_record(&[":START_ID(Transaction)", ":END_ID(Output)"])?;
+    w_locked.write_record(&[":START_ID(Output)", ":END_ID(Address)"])?;
 
     // receives_rel.csv has no header row; columns are: txid, value, output_nr, address
     let mut reader = csv::ReaderBuilder::new()
